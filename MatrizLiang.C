@@ -1,14 +1,33 @@
 #include <stdio.h>
 
 int main(void) {
-    int Liang [5][5] = {0}; 
-    int i, j;
+    int filas, columnas;
 
-    printf("Apellido: Liang\n\n");
-    printf("Matriz 5x5 (todos ceros):\n");
+    printf("Apellido: Liang\n");
+    printf("Ingrese el número de filas: ");
+    scanf("%d", &filas);
+    printf("Ingrese el número de columnas: ");
+    scanf("%d", &columnas);
 
-    for (i = 0; i < 5; ++i) {
-        for (j = 0; j < 5; ++j) {
+    int Liang[100][100] = {0};  
+
+    
+    for (int i = 0; i < filas; ++i) {
+        for (int j = 0; j < columnas; ++j) {
+            if (i == j) {
+                Liang[i][j] = 1;
+            } else {
+                Liang[i][j] = 0;
+            }
+        }
+    }
+
+    
+    printf("\nDimensiones de la matriz: %dx%d\n", filas, columnas);
+    printf("Matriz (diagonal = 1):\n");
+
+    for (int i = 0; i < filas; ++i) {
+        for (int j = 0; j < columnas; ++j) {
             printf("%d ", Liang[i][j]);
         }
         printf("\n");
@@ -16,3 +35,4 @@ int main(void) {
 
     return 0;
 }
+
